@@ -1,0 +1,24 @@
+import math
+def seidal(x,y,z):
+    x1 =(12-y+z)/13
+    y1 =(14-2*x1-z)/11
+    z1 =(9-x1+2*y1)/10
+    return x1,y1,z1
+x=0
+y=0
+z=0
+tol=0.0001
+i=0
+print("iteration","\t\tx","\t\ty","\t\tz")
+while True:
+    x1,y1,z1=seidal(x,y,z)
+    if(abs(x1-x)<tol and abs(y1-y)<tol and abs(z1-z)<tol):
+        break
+    x,y,z =x1,y1,z1
+    i=i+1
+    print(i,"\t\t",round(x1,4),"\t\t",round(y1,4),"\t\t",round(z1,4))
+    
+print(" approximate solution of the equation is")
+print("x : ",round(x,4))
+print("y : ",round(x,4))
+print("z : ",round(z,4))
